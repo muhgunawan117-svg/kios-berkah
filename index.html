@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIOS BERKAH — KUE KHAS ENREKANG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5EFE0;
+    --ivory: #FAF7F2;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #1A1209;
+    --brown: #3D2B1F;
+    --text: #2C1F14;
+    --muted: #8A7260;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5%;
+    background: transparent;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(26,18,9,0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--cream);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none; font-weight: 400;
+    position: relative; padding-bottom: 3px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content:''; position: absolute; bottom:0; left:0;
+    width:0; height:1px; background: var(--gold);
+    transition: width 0.35s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 0.55rem 1.4rem;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s; text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--dark); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:24px; height:1.5px; background:var(--cream); transition:all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, rgba(26,18,9,0.72) 0%, rgba(61,43,31,0.55) 50%, rgba(26,18,9,0.85) 100%),
+      url(img/kiosberkah.jpg) center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 12s ease-out forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+
+  .hero-overlay-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .hero-content {
+    position: relative; text-align: center; color: var(--cream);
+    padding: 0 2rem; max-width: 800px;
+    animation: fadeUp 1.2s 0.3s both;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content:''; width: 40px; height: 1px; background: var(--gold); opacity: 0.6;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.6rem; letter-spacing: -0.01em;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-size: 0.95rem; font-weight: 300; letter-spacing: 0.06em;
+    color: rgba(245,239,224,0.75); margin-bottom: 3rem; line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark); border: none;
+    padding: 1rem 2.4rem; font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s; font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,168,76,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(245,239,224,0.45);
+    padding: 1rem 2.4rem; font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--cream); background: rgba(245,239,224,0.08); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,239,224,0.45); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content:''; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--dark);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .stat-item {
+    padding: 2.2rem 1rem; text-align: center;
+    border-right: 1px solid rgba(201,168,76,0.12);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 600; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 5%; }
+  .section-tag {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content:''; width:24px; height:1px; background:var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300;
+    line-height: 1.15; color: var(--brown);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.85; max-width: 480px; margin-top: 1rem; font-weight: 300; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ivory); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-image-wrap { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    box-shadow: 20px 20px 60px rgba(26,18,9,0.15);
+  }
+  .about-img-accent {
+    position: absolute; width: 55%; aspect-ratio: 1/1; object-fit: cover;
+    bottom: -2.5rem; right: -2.5rem;
+    border: 6px solid var(--ivory);
+    box-shadow: 10px 10px 40px rgba(26,18,9,0.2);
+  }
+  .about-badge {
+    position: absolute; top: 2rem; left: -2rem;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--gold); color: var(--dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .about-badge strong { font-size: 1.8rem; font-weight: 600; line-height: 1; }
+  .about-badge span { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .about-content { padding-right: 1rem; }
+  .about-values { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2.5rem; }
+  .about-value {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border-left: 2px solid var(--border);
+    transition: border-color 0.3s;
+  }
+  .about-value:hover { border-color: var(--gold); }
+  .about-value-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .about-value h4 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); margin-bottom: 0.25rem; }
+  .about-value p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── MENU / GALLERY ── */
+  #menu { background: var(--dark); }
+  #menu .section-title { color: var(--cream); }
+  #menu .section-desc { color: rgba(245,239,224,0.5); }
+  .menu-header { max-width: 1200px; margin: 0 auto 3.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  .menu-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .filter-btn {
+    background: transparent; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--muted); padding: 0.5rem 1.2rem;
+    font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; max-width: 1200px; margin: 0 auto;
+  }
+  .menu-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 4/5;
+  }
+  .menu-card.large { grid-column: span 2; aspect-ratio: 8/5; }
+  .menu-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .menu-card:hover img { transform: scale(1.06); }
+  .menu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,9,0.9) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0; transform: translateY(8px);
+    transition: all 0.4s;
+  }
+  .menu-card:hover .menu-card-overlay { opacity: 1; transform: translateY(0); }
+  .menu-card-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+  .menu-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; color: var(--cream); line-height: 1.1; margin-bottom: 0.5rem; }
+  .menu-card-desc { font-size: 0.78rem; color: rgba(245,239,224,0.65); line-height: 1.6; font-weight: 300; margin-bottom: 1rem; }
+  .menu-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-light); }
+
+  /* ── PRODUK LAINNYA ── */
+  #produk-lain { background: var(--cream); }
+  .produk-header { max-width: 1200px; margin: 0 auto 3.5rem; }
+  .produk-scroll {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .produk-card {
+    background: var(--ivory); border: 1px solid var(--border);
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .produk-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,18,9,0.12); }
+  .produk-card-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .produk-card-body { padding: 1.4rem; }
+  .produk-card-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .produk-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--brown); margin-bottom: 0.4rem; }
+  .produk-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; font-weight: 300; margin-bottom: 1rem; }
+  .produk-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .produk-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--brown); font-weight: 600; }
+  .produk-btn {
+    background: none; border: 1px solid var(--gold); color: var(--gold);
+    padding: 0.4rem 0.9rem; font-family: 'Jost', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .produk-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── DESKRIPSI PRODUK ── */
+  #deskripsi { background: var(--ivory); }
+  .deskripsi-wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .deskripsi-sticky { position: sticky; top: 120px; }
+  .deskripsi-img-main { width: 100%; aspect-ratio: 5/6; object-fit: cover; margin-bottom: 1rem; }
+  .deskripsi-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .deskripsi-img-row img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .deskripsi-content { padding-top: 1rem; }
+  .product-badge {
+    display: inline-block; background: var(--gold); color: var(--dark);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; margin-bottom: 1.2rem;
+  }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--brown); line-height: 1.1; margin-bottom: 1rem; }
+  .product-name em { font-style: italic; }
+  .product-price-big { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+  .product-rating { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.1em; }
+  .rating-count { font-size: 0.78rem; color: var(--muted); }
+  .product-desc-text { font-size: 0.92rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 2rem; }
+  .product-divider { height: 1px; background: var(--border); margin-bottom: 2rem; }
+  .product-attr { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2.5rem; }
+  .product-attr-row { display: flex; gap: 1rem; align-items: baseline; }
+  .attr-key { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); min-width: 100px; font-weight: 500; }
+  .attr-val { font-size: 0.88rem; color: var(--muted); font-weight: 300; }
+  .product-actions { display: flex; gap: 0.75rem; }
+  .qty-wrap { display: flex; align-items: center; border: 1px solid var(--border); }
+  .qty-btn {
+    background: none; border: none; width: 40px; height: 46px;
+    font-size: 1.2rem; color: var(--brown); cursor: pointer;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--cream); }
+  .qty-num { padding: 0 1rem; font-size: 0.95rem; color: var(--brown); }
+  .add-cart {
+    flex: 1; background: var(--brown); color: var(--cream); border: none;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .add-cart:hover { background: var(--gold); color: var(--dark); }
+  .whatsapp-btn {
+    
+    background: #25D366; color: white; border: none;
+    padding: 0; width: 1000px; height: 46px;
+    padding: 0 1.4rem; font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 1.0rem;
+  }
+  .whatsapp-btn:hover { background: #128C7E; }
+
+  /* ── TESTIMONIALS ── */
+  #testimoni { background: var(--dark); }
+  #testimoni .section-title { color: var(--cream); }
+  #testimoni .section-tag { color: var(--gold); }
+  .testi-wrap { max-width: 1200px; margin: 0 auto; }
+  .testi-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testi-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.12);
+    padding: 2.2rem; transition: border-color 0.3s, background 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.35); background: rgba(255,255,255,0.07); }
+  .testi-card.featured { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.3); }
+  .testi-card.new-entry { animation: cardIn 0.5s ease both; }
+  @keyframes cardIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .testi-quote { font-size: 2.5rem; color: var(--gold); font-family: 'Cormorant Garamond', serif; line-height: 0.8; margin-bottom: 1rem; }
+  .testi-text { font-size: 1.05rem; color: rgba(245,239,224,0.7); line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 1.8rem; font-family: 'Cormorant Garamond', serif; }
+  .testi-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.85rem; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--brown));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--cream); font-weight: 600; flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.85rem; color: var(--cream); font-weight: 500; }
+  .testi-role { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* ── TESTI FORM ── */
+  .testi-form-wrap {
+    margin-top: 4rem; border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.03); padding: 3rem;
+  }
+  .testi-form-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .testi-form-title em { color: var(--gold); font-style: italic; }
+  .testi-form-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+  .testi-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .tf-group { display: flex; flex-direction: column; gap: 0.45rem; }
+  .tf-group label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(201,168,76,0.8); }
+  .tf-group input, .tf-group textarea, .tf-group select {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.18);
+    color: var(--cream); padding: 0.75rem 1rem;
+    font-family: 'Jost', sans-serif; font-size: 0.9rem; outline: none;
+    transition: border-color 0.3s; resize: none;
+  }
+  .tf-group input::placeholder, .tf-group textarea::placeholder { color: rgba(245,239,224,0.25); }
+  .tf-group input:focus, .tf-group textarea:focus { border-color: var(--gold); }
+  .tf-group.full { grid-column: span 2; }
+  .star-picker { display: flex; gap: 0.4rem; margin-top: 0.2rem; }
+  .star-picker span {
+    font-size: 1.6rem; cursor: pointer; color: rgba(201,168,76,0.25);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .star-picker span.active { color: var(--gold); }
+  .star-picker span:hover { transform: scale(1.2); }
+  .testi-submit {
+    margin-top: 1.5rem; background: var(--gold); color: var(--dark); border: none;
+    padding: 1rem 2.5rem; font-family: 'Jost', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; font-weight: 500;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .testi-submit:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-2px); }
+  .testi-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* AI status toast */
+  .ai-toast {
+    margin-top: 1.2rem; padding: 1rem 1.4rem;
+    font-size: 0.82rem; display: none; align-items: center; gap: 0.7rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.08); color: rgba(245,239,224,0.8);
+  }
+  .ai-toast.show { display: flex; }
+  .ai-toast.success { border-color: #4ade80; background: rgba(74,222,128,0.06); }
+  .ai-toast.error { border-color: #f87171; background: rgba(248,113,113,0.06); }
+  .spinner {
+    width: 16px; height: 16px; border: 2px solid rgba(201,168,76,0.3);
+    border-top-color: var(--gold); border-radius: 50%;
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 768px) {
+    .testi-form-grid { grid-template-columns: 1fr; }
+    .tf-group.full { grid-column: span 1; }
+    .testi-form-wrap { padding: 2rem 1.5rem; }
+  }
+
+  /* ── ORDER / CONTACT ── */
+  #pesan { background: var(--cream); }
+  .pesan-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .pesan-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--brown); margin-bottom: 1.2rem; }
+  .pesan-info p { font-size: 0.92rem; color: var(--muted); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .contact-icon { width: 44px; height: 44px; background: var(--gold); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .contact-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+  .contact-val { font-size: 0.95rem; color: var(--brown); font-weight: 400; }
+  .pesan-form { background: var(--ivory); border: 1px solid var(--border); padding: 3rem; }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--brown); margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brown); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border);
+    padding: 0.7rem 0; font-family: 'Jost', sans-serif; font-size: 0.92rem; color: var(--text);
+    outline: none; transition: border-color 0.3s; resize: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); font-weight: 300; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .form-submit {
+    width: 100%; background: var(--brown); color: var(--cream); border: none;
+    padding: 1.1rem; font-family: 'Jost', sans-serif; font-size: 0.82rem; letter-spacing: 0.16em;
+    text-transform: uppercase; cursor: pointer; margin-top: 0.5rem; transition: all 0.3s;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--dark); padding: 5rem 5% 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto 4rem; }
+  .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 1.2rem; display: block; text-decoration: none; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(245,239,224,0.45); line-height: 1.8; font-weight: 300; max-width: 280px; margin-bottom: 2rem; }
+  .footer-social { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 38px; height: 38px; border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 0.85rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); margin-bottom: 1.6rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col ul a { font-size: 0.85rem; color: rgba(245,239,224,0.4); text-decoration: none; transition: color 0.3s; font-weight: 300; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.1); display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(245,239,224,0.25); }
+  .footer-bottom a { color: rgba(201,168,76,0.6); text-decoration: none; }
+
+  /* ── FLOATING WA ── */
+  .float-wa {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none; color: white;
+    box-shadow: 0 6px 25px rgba(37,211,102,0.5);
+    animation: waPulse 2s infinite;
+    transition: transform 0.3s;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+  @keyframes waPulse { 0%,100%{box-shadow:0 20px 25px rgba(37,211,102,0.5)} 50%{box-shadow:0 px 40px rgba(37,211,102,0.8)} }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .menu-card.large { grid-column: span 2; }
+    .produk-scroll { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .deskripsi-wrap { gap: 3.5rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .about-grid, .pesan-wrap, .deskripsi-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge { left: auto; right: 1rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-card.large { grid-column: span 1; aspect-ratio: 4/3; }
+    .produk-scroll { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    section { padding: 5rem 5%; }
+    .form-row { grid-template-columns: 1fr; }
+    .pesan-form { padding: 2rem; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .testi-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+  @media (max-width: 480px) {
+  .produk-scroll { grid-template-columns: 1fr; }
+}
+    .product-actions { flex-direction: column; }
+    .add-cart { padding: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">KIOS<span>BERKAH</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#deskripsi">Produk</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#pesan">Pesan</a></li>
+  </ul>
+  <a href="#pesan" class="nav-cta">Pesan Sekarang</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">KUE KHAS ENREKANG</div>
+    <h1 class="hero-title">Beda Tangan <em>Beda Rasa</em></h1>
+    <p class="hero-subtitle">Dimasak dengan bahan pilihan terbaik, disajikan dengan sepenuh hati,<br>untuk setiap produk yang kami produksi.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Lihat Menu</a>
+      <a href="#about" class="btn-outline">Cerita Kami</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">8+</div>
+    <div class="stat-label">Tahun Pengalaman</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Menu Spesial</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10K+</div>
+    <div class="stat-label">Pelanggan Puas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Rating Rata-rata</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Chef memasak" class="about-img-main">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Hidangan premium" class="about-img-accent">
+      <div class="about-badge">
+        <strong>8+</strong>
+        <span>Tahun Berkarya</span>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">Tentang Kami</div>
+      <h2 class="section-title">Tradisi Rasa yang<br>Tak Pernah <em>Pudar</em></h2>
+      <p class="section-desc">Kios Berkah lahir dari cinta mendalam terhadap kuliner Khas Enrekang. Setiap produk yang kami produksi merupakan perpaduan resep turun-temurun yang dipertahankan sampai sekarang.</p>
+      <div class="about-values">
+        <div class="about-value">
+          <div class="about-value-icon">🌿</div>
+          <div>
+            <h4>Bahan Alami Pilihan Terbaik</h4>
+            <p>Kami hanya menggunakan bahan-bahan segar dengan kualitas terbaik yang dipilih langsung setiap hari dari pasar terbaik.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-icon">👨‍🍳</div>
+          <div>
+            <h4>Tim Produksi</h4>
+            <p>Tim Produksi kami mempertahankan standar kualitas tertinggi dalam setiap produk yang kami hasilkan, dengan menggunakan resep turun-temurun dengan teknik produksi yang masih tradisional.</p>
+          </div>
+        </div>
+        <div class="about-value">
+          <div class="about-value-icon">✨</div>
+          <div>
+            <h4>Sajian Produk</h4>
+            <p>Setiap produk hidangan dirancang untuk memanjakan tidak hanya lidah Anda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / GALLERY -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="section-tag" style="color:var(--gold)">Menu Kami</div>
+      <h2 class="section-title">Pilihan <em>Menu Unggulan</em></h2>
+    </div>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card large">
+      <img src="img/baje.jpg" alt="Signature Dish">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">Baje'<br>Beras/Ba'tan</div>
+        <div class="menu-card-desc">baje' dengan varian beras ketan putih dan ketan hitam, campuran gula merah, dan di bungkus dengan kulit jagung pilihan</div>
+        <div class="menu-card-price">Rp 60.000/kg</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="img/Tori'Putih.jpg" alt="Sate Madura">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">Kue Tori' Putih</div>
+        <div class="menu-card-desc">dengan komposisi tepung beras pilihan dengan gula pasir pilihan dan sedikit biji jintan yang membuat salah satu produk kami memiliki rasa yang khas</div>
+        <div class="menu-card-price">Rp 50.000/kg</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="img/kenari.jpg" alt="Dessert">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">Roti Kenari</div>
+        <div class="menu-card-desc">Roti panggang dengan bentuk yang sangat unik menyerupai bantal</div>
+        <div class="menu-card-price">Rp 50.000/kg</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="img/dodol.jpg" alt="BBQ">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">Dodol</div>
+        <div class="menu-card-desc">Salah satu produk yang tidak kalah populer karena memiliki tampilan yang unik namun rasanya tidak kalah unik</div>
+        <div class="menu-card-price">Rp 10.000/6pcs</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="img/bajerappo.jpg" alt="Burger">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">baje' Kacang</div>
+        <div class="menu-card-desc">Baje' dengan varian kacang tanah, campuran gula merah, dan di bungkus dengan kulit jagung pilihan</div>
+        <div class="menu-card-price">Rp 10.000/6pcs</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="img/keripik.jpg" alt="Minuman">
+      <div class="menu-card-overlay">
+        <div class="menu-card-cat">Produk Unggulan</div>
+        <div class="menu-card-name">Keripik Pisang Tanduk</div>
+        <div class="menu-card-desc">Keripik pisang dengan beberapa varian seperti orginal, balado, manis, dan asin</div>
+        <div class="menu-card-price">Rp 38.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESKRIPSI PRODUK -->
+<section id="deskripsi">
+  <div class="deskripsi-wrap">
+    <div class="deskripsi-sticky reveal">
+      <img src="img/deptor.jpg" alt="Produk Unggulan" class="deskripsi-img-main">
+      <div class="deskripsi-img-row">
+        <img src="img/deptor.jpg" alt="Detail 1">
+        <img src="img/deptor.jpg" alt="Detail 2">
+      </div>
+    </div>
+    <div class="deskripsi-content reveal">
+      <div class="section-tag">Produk Unggulan</div>
+      <span class="product-badge">⭐ Best Seller</span>
+      <h2 class="product-name">Kue Tori'<br><em>Kue Tetekan</em></h2>
+      <div class="product-rating">
+      </div>
+      <div class="product-price-big">Rp 40.000/kg</div>
+      <p class="product-desc-text">
+        Hidang paling populer dari Kios Berkah, Kue Tori' atau yang sering disebut Kue Tetekan adalah kue tradisional khas Enrekang yang terbuat dari tepung beras pilihan, gula merah atau gula aren, dengan biji wijen sebagai topingnya. Kue ini memiliki tekstur yang gurih dan manis yang seimbang, dengan aroma khas dari gula merah yang menggoda selera. Kue Tori' sangat cocok dinikmati sebagai camilan di sore hari atau sebagai teman minum teh hangat atau dengan kopi. Setiap gigitannya membawa Anda pada kenangan akan cita rasa autentik yang telah diwariskan secara turun-temurun di keluarga kami.
+      </p>
+      <div class="product-divider"></div>
+      <div class="product-attr">
+        <div class="product-attr-row">
+          <span class="attr-key">Bahan Utama</span>
+          <span class="attr-val">Tepung Beras, Gula Merah, Biji Wijen</span>
+        </div>
+        <div class="product-attr-row">
+          <span class="attr-key">Porsi</span>
+          <span class="attr-val">1 Kilogram</span>
+        </div>
+        <div class="product-attr-row">
+          <span class="attr-key"></span>
+          <span class="attr-val"></span>
+        </div>
+        <div class="product-attr-row">
+          <span class="attr-key"></span>
+          <span class="attr-val"></span>
+        </div>
+        <div class="product-attr-row">
+          <span class="attr-key">Waktu Saji</span>
+          <span class="attr-val">15–20 menit setelah pemesanan</span>
+        </div>
+      </div>
+      <div class="product-divider"></div>
+      <div class="product-actions">
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="add-cart" onclick="addToCart()">Tambah ke Pesanan</button>
+        <a href="https://wa.me/6285223711885" target="_blank" class="whatsapp-btn"> Chat WhatsApp</a>
+          💬 WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK LAINNYA -->
+<section id="produk-lain">
+  <div class="produk-header reveal">
+    <div class="section-tag">Koleksi Menu</div>
+    <h2 class="section-title">Produk <em>Lainnya</em></h2>
+    <p class="section-desc">Temukan berbagai pilihan menu spesial lainnya yang tak kalah menggugah selera.</p>
+  </div>
+  <div class="produk-scroll reveal">
+    <div class="produk-card">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Produk 1" class="produk-card-img">
+      <div class="produk-card-body">
+        <div class="produk-card-cat">Makanan Utama</div>
+        <div class="produk-card-name">Iga Bakar Klaten</div>
+        <div class="produk-card-desc">Iga sapi pilihan yang dimarinasi 24 jam dengan rempah khas Jawa lalu dibakar sempurna.</div>
+        <div class="produk-card-footer">
+          <span class="produk-price">Rp 130.000</span>
+          <button class="produk-btn">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="produk-card">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Produk 2" class="produk-card-img">
+      <div class="produk-card-body">
+        <div class="produk-card-cat">Makanan</div>
+        <div class="produk-card-name">Sate Madura Spesial</div>
+        <div class="produk-card-desc">10 tusuk sate daging kambing pilihan dengan bumbu kacang tradisional dan lontong.</div>
+        <div class="produk-card-footer">
+          <span class="produk-price">Rp 75.000</span>
+          <button class="produk-btn">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="produk-card">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Produk 3" class="produk-card-img">
+      <div class="produk-card-body">
+        <div class="produk-card-cat">Minuman</div>
+        <div class="produk-card-name">Es Kopi Gula Aren</div>
+        <div class="produk-card-desc">Perpaduan kopi robusta pilihan Aceh dengan gula aren asli dan susu segar premium.</div>
+        <div class="produk-card-footer">
+          <span class="produk-price">Rp 38.000</span>
+          <button class="produk-btn">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="produk-card">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Produk 4" class="produk-card-img">
+      <div class="produk-card-body">
+        <div class="produk-card-cat">Dessert</div>
+        <div class="produk-card-name">Lava Cake Pandan</div>
+        <div class="produk-card-desc">Kue coklat hangat dengan isian pandan premium dan taburan bubuk matcha organik.</div>
+        <div class="produk-card-footer">
+          <span class="produk-price">Rp 55.000</span>
+          <button class="produk-btn">Pesan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <div class="testi-wrap">
+    <div class="testi-header reveal">
+      <div>
+        <div class="section-tag">Testimoni</div>
+        <h2 class="section-title">Kata Pelanggan <em>Kami</em></h2>
+      </div>
+    </div>
+
+    <!-- Dynamic grid — diisi JS -->
+    <div class="testi-grid reveal" id="testiGrid"></div>
+
+    <!-- Form Input Testimoni -->
+    <div class="testi-form-wrap reveal">
+      <div class="testi-form-title">Bagikan <em>Pengalamanmu</em></div>
+      <div class="testi-form-sub">Ceritakan pengalamanmu bersama Dapur Rasa — ulasanmu akan ditampilkan setelah diverifikasi AI kami ✨</div>
+      <div class="testi-form-grid">
+        <div class="tf-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="tf-nama" placeholder="Contoh: Budi Santoso" maxlength="60">
+        </div>
+        <div class="tf-group">
+          <label>Kota / Asal</label>
+          <input type="text" id="tf-kota" placeholder="Contoh: Jakarta Selatan" maxlength="40">
+        </div>
+        <div class="tf-group">
+          <label>Menu yang Dicoba</label>
+          <input type="text" id="tf-menu" placeholder="Contoh: Nasi Goreng Truffle" maxlength="60">
+        </div>
+        <div class="tf-group">
+          <label>Rating *</label>
+          <div class="star-picker" id="starPicker">
+            <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span>
+            <span data-v="4">★</span><span data-v="5">★</span>
+          </div>
+        </div>
+        <div class="tf-group full">
+          <label>Ulasan Anda *</label>
+          <textarea id="tf-ulasan" rows="4" placeholder="Ceritakan pengalamanmu... (min. 20 karakter)" maxlength="500"></textarea>
+        </div>
+      </div>
+      <button class="testi-submit" id="testiSubmitBtn" onclick="submitTestimoni()">
+        <span id="submitBtnText">Kirim Ulasan →</span>
+      </button>
+      <div class="ai-toast" id="aiToast">
+        <div class="spinner" id="aiSpinner"></div>
+        <span id="aiToastMsg">Sedang memverifikasi dengan AI...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PESAN / KONTAK -->
+<section id="pesan">
+  <div class="pesan-wrap">
+    <div class="pesan-info reveal">
+      <div class="section-tag">Hubungi Kami</div>
+      <h2>Pesan Sekarang &<br>Nikmati Kelezatan</h2>
+      <p>Kami melayani pemesanan untuk dine-in, take-away, maupun catering acara spesial Anda. Hubungi kami dan tim kami siap membantu.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Lokasi</div>
+            <div class="contact-val">Jl. Kemang Raya No. 45, Jakarta Selatan</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Telepon / WhatsApp</div>
+            <div class="contact-val">+62 812-3456-7890</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Jam Operasional</div>
+            <div class="contact-val">Senin–Minggu, 10.00 – 22.00 WIB</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bdd5d8d1d1d2fdd9dccdc8cfcfdccedc93d4d9">[email&#160;protected]</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pesan-form reveal">
+      <div class="form-title">Form Pemesanan</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Masukkan nama Anda">
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Jenis Pesanan</label>
+        <select>
+          <option value="">Pilih jenis pesanan...</option>
+          <option>Dine-in</option>
+          <option>Take-away</option>
+          <option>Catering Acara</option>
+          <option>Delivery</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Jumlah Orang</label>
+          <input type="number" placeholder="1" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan Pesanan</label>
+        <textarea rows="3" placeholder="Alergi, preferensi makanan, atau permintaan khusus..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">Kirim Pesanan →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Dapur<span>Rasa</span></a>
+      <p>Menghadirkan kelezatan kuliner Nusantara dengan sentuhan premium untuk setiap momen berharga dalam hidupmu.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">tk</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Makanan Utama</a></li>
+        <li><a href="#">Minuman Spesial</a></li>
+        <li><a href="#">Dessert</a></li>
+        <li><a href="#">Paket Hemat</a></li>
+        <li><a href="#">Menu Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#menu">Galeri Menu</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#pesan">Pemesanan</a></li>
+        <li><a href="#">Blog Kuliner</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informasi</h4>
+      <ul>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat & Ketentuan</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Karir</a></li>
+        <li><a href="#">Kemitraan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DapurRasa. Seluruh hak cipta dilindungi.</p>
+    <p>Dibuat dengan ❤️ untuk Kuliner Indonesia</p>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/6281234567890" class="float-wa" target="_blank" title="Chat WhatsApp">💬</a>
+
+<script>
+  // ── NAVBAR ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── FILTER ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ── QTY ──
+  let qty = 1;
+  function changeQty(d) { qty = Math.max(1, qty + d); document.getElementById('qty').textContent = qty; }
+  function addToCart() {
+    const btn = document.querySelector('.add-cart');
+    btn.textContent = '✓ Ditambahkan!'; btn.style.background = '#2d6a4f';
+    setTimeout(() => { btn.textContent = 'Tambah ke Pesanan'; btn.style.background = ''; }, 2000);
+  }
+  function submitOrder() {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Pesanan Terkirim!'; btn.style.background = '#2d6a4f';
+    setTimeout(() => { btn.textContent = 'Kirim Pesanan →'; btn.style.background = ''; }, 3000);
+  }
+  function toggleMenu() { alert('Menu navigasi mobile — dapat dikembangkan lebih lanjut!'); }
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ══════════════════════════════════════════
+  // TESTIMONI SYSTEM — Storage + AI Moderasi
+  // ══════════════════════════════════════════
+
+  const STORAGE_KEY = 'dapurrasa-testimoni-v1';
+  const DEFAULT_TESTIMONI = [
+    { nama:'Anisa Putri', kota:'Pelanggan Setia sejak 2021', menu:'Nasi Goreng Truffle', rating:5, ulasan:'Rasanya luar biasa! Nasi Goreng Truffle-nya beda dari yang lain. Sudah berkali-kali pesan dan tidak pernah kecewa. Benar-benar juara!', featured: true },
+    { nama:'Budi Hartono', kota:'Manager, PT Maju Bersama', menu:'Iga Bakar Klaten', rating:5, ulasan:'Saya pesan untuk acara ulang tahun kantor. Semua tamu sangat puas dengan cita rasanya. Penyajiannya pun sangat elegan dan profesional.' },
+    { nama:'Rina Dewi', kota:'Food Blogger & Influencer', menu:'Iga Bakar Klaten', rating:5, ulasan:'Iga Bakar-nya empuk banget, bumbunya meresap sempurna. Ini adalah pengalaman makan yang paling berkesan tahun ini!' },
+    { nama:'Muhammad Fauzan', kota:'Pelanggan, Jakarta Selatan', menu:'Sate Madura', rating:4, ulasan:'Pelayanannya cepat dan ramah. Pesanan datang tepat waktu dan masih panas. Highly recommended untuk siapa saja yang cari kuliner premium!' },
+    { nama:'Lila Nuraini', kota:'Pelanggan, Bekasi', menu:'Lava Cake Pandan', rating:5, ulasan:'Menu dessert-nya fantastis! Lava Cake Pandan-nya meleleh di mulut. Kombinasi rasa yang tidak terduga tapi sangat memanjakan lidah.' },
+    { nama:'Suryo Kusuma', kota:'Pelanggan Keluarga', menu:'Berbagai Menu', rating:5, ulasan:'Sudah coba hampir semua menu dan semuanya konsisten enak. Dapur Rasa sudah jadi langganan keluarga kami setiap akhir pekan.' },
+  ];
+
+  // ── Storage helpers ──
+  async function loadTestimoni() {
+    try {
+      const res = await window.storage.get(STORAGE_KEY);
+      return res ? JSON.parse(res.value) : DEFAULT_TESTIMONI;
+    } catch { return DEFAULT_TESTIMONI; }
+  }
+
+  async function saveTestimoni(list) {
+    try { await window.storage.set(STORAGE_KEY, JSON.stringify(list)); } catch(e) { console.warn('Storage error', e); }
+  }
+
+  // ── Render grid ──
+  function starsHtml(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+  function initials(name) { return name.split(' ').slice(0,2).map(w => w[0]?.toUpperCase() || '').join(''); }
+
+  function renderGrid(list) {
+    const grid = document.getElementById('testiGrid');
+    grid.innerHTML = list.map(t => `
+      <div class="testi-card ${t.featured ? 'featured' : ''}">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">${t.ulasan}</p>
+        <div class="testi-stars">${starsHtml(t.rating)}</div>
+        <div class="testi-author">
+          <div class="testi-avatar">${initials(t.nama)}</div>
+          <div>
+            <div class="testi-name">${t.nama}</div>
+            <div class="testi-role">${t.kota || 'Pelanggan Dapur Rasa'}${t.menu ? ' · ' + t.menu : ''}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── Star picker ──
+  let selectedRating = 0;
+  document.querySelectorAll('#starPicker span').forEach(star => {
+    star.addEventListener('mouseenter', () => {
+      const v = +star.dataset.v;
+      document.querySelectorAll('#starPicker span').forEach(s => s.classList.toggle('active', +s.dataset.v <= v));
+    });
+    star.addEventListener('mouseleave', () => {
+      document.querySelectorAll('#starPicker span').forEach(s => s.classList.toggle('active', +s.dataset.v <= selectedRating));
+    });
+    star.addEventListener('click', () => {
+      selectedRating = +star.dataset.v;
+      document.querySelectorAll('#starPicker span').forEach(s => s.classList.toggle('active', +s.dataset.v <= selectedRating));
+    });
+  });
+
+  // ── Toast helper ──
+  function showToast(msg, type = 'loading') {
+    const toast = document.getElementById('aiToast');
+    const spinner = document.getElementById('aiSpinner');
+    toast.className = 'ai-toast show' + (type !== 'loading' ? ' ' + type : '');
+    spinner.style.display = type === 'loading' ? 'block' : 'none';
+    document.getElementById('aiToastMsg').textContent = msg;
+  }
+  function hideToast() { document.getElementById('aiToast').classList.remove('show'); }
+
+  // ── AI Moderasi via Claude API ──
+  async function moderasiAI(ulasan, nama) {
+    const prompt = `Kamu adalah moderator ulasan pelanggan untuk restoran premium bernama "Dapur Rasa".
+
+Tugasmu: evaluasi ulasan berikut dan tentukan apakah layak ditampilkan di website.
+
+Nama: ${nama}
+Ulasan: "${ulasan}"
+
+Kriteria TOLAK: kata kasar/makian, spam/promosi bisnis lain, tidak relevan kuliner, terlalu pendek (<10 kata), info pribadi sensitif.
+Kriteria TERIMA: pengalaman makan jujur (positif/negatif konstruktif), relevan makanan/pelayanan/suasana, min 10 kata.
+
+Jawab HANYA dengan JSON berikut tanpa penjelasan lain:
+{"lolos": true/false, "alasan": "singkat dalam bahasa Indonesia"}`;
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 150,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    const text = data.content?.map(c => c.text || '').join('') || '{}';
+    try { return JSON.parse(text.replace(/```json|```/g, '').trim()); }
+    catch { return { lolos: true, alasan: 'Disetujui otomatis' }; }
+  }
+
+  // ── Submit testimoni ──
+  async function submitTestimoni() {
+    const nama   = document.getElementById('tf-nama').value.trim();
+    const kota   = document.getElementById('tf-kota').value.trim();
+    const menu   = document.getElementById('tf-menu').value.trim();
+    const ulasan = document.getElementById('tf-ulasan').value.trim();
+
+    if (!nama)           { alert('Nama harus diisi!'); return; }
+    if (!selectedRating) { alert('Pilih rating bintang terlebih dahulu!'); return; }
+    if (ulasan.length < 20) { alert('Ulasan minimal 20 karakter ya!'); return; }
+
+    const btn = document.getElementById('testiSubmitBtn');
+    btn.disabled = true;
+    document.getElementById('submitBtnText').textContent = 'Memverifikasi...';
+    showToast('🤖 AI sedang memverifikasi ulasanmu...', 'loading');
+
+    try {
+      const hasil = await moderasiAI(ulasan, nama);
+
+      if (!hasil.lolos) {
+        showToast('❌ ' + (hasil.alasan || 'Ulasan tidak dapat diterima.'), 'error');
+        btn.disabled = false;
+        document.getElementById('submitBtnText').textContent = 'Kirim Ulasan →';
+        return;
+      }
+
+      showToast('💾 Menyimpan ulasanmu...', 'loading');
+      const existing = await loadTestimoni();
+      const newEntry = { nama, kota, menu, rating: selectedRating, ulasan, featured: false, ts: Date.now() };
+      const updated  = [newEntry, ...existing];
+      await saveTestimoni(updated);
+      renderGrid(updated);
+
+      const cards = document.querySelectorAll('.testi-card');
+      if (cards[0]) cards[0].classList.add('new-entry');
+
+      showToast('✅ Ulasanmu berhasil ditampilkan! Terima kasih 🙏', 'success');
+
+      document.getElementById('tf-nama').value   = '';
+      document.getElementById('tf-kota').value   = '';
+      document.getElementById('tf-menu').value   = '';
+      document.getElementById('tf-ulasan').value = '';
+      selectedRating = 0;
+      document.querySelectorAll('#starPicker span').forEach(s => s.classList.remove('active'));
+
+      setTimeout(hideToast, 4500);
+
+    } catch (err) {
+      console.error(err);
+      showToast('⚠️ Gagal terhubung ke server. Coba lagi sebentar.', 'error');
+    }
+
+    btn.disabled = false;
+    document.getElementById('submitBtnText').textContent = 'Kirim Ulasan →';
+  }
+
+  // ── Init ──
+  (async () => {
+    const list = await loadTestimoni();
+    renderGrid(list);
+  })();
+
+</script>
+</body>
+</html>
